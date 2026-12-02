@@ -12,6 +12,8 @@
   - CI: `STIR_DISABLE_HDF5=ON` only on ubuntu-22.04 with system HDF5 (#1016)
   - CI: use GitHub root-project/root@v6-40-04 (#1046)
   - rattler-build (conda) recipe (#1041)
+- Docker:
+  - fix running as root (#1051)
 
 ## v3.10.2
 - Updated versions:

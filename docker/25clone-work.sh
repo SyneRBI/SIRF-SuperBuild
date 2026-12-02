@@ -1,7 +1,11 @@
 set -x
 if test $UID -eq 0; then
-  sudo --preserve-env --set-home --user "$NB_USER" "$0" "$@"
-  exit $?
+  # sourced from run-hooks.sh: $0=start.sh, $@=hook dir,
+  # so re-exec this hook itself (hook_file)
+  rc=0
+  sudo --preserve-env --set-home --user "$NB_USER" bash "${hook_file:-$0}" || rc=$?
+  [ -n "${hook_file:-}" ] && return $rc
+  exit $rc
 fi
 SB_PATH=$(dirname "$(dirname "$SIRF_PATH")")
 pushd ~/work
