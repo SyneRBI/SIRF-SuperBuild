@@ -14,30 +14,7 @@ git clone https://github.com/SyneRBI/SIRF-Exercises --recursive $INSTALL_DIR/SIR
 #install SIRF-Exercises requirements
 cd $INSTALL_DIR/SIRF-Exercises
 if [ "$PYTHON" = "miniconda" ]; then
-  if [ -f environment.yml ]; then
-    # remove the intel channel
-    sed -r -i -e '/^\s*- (intel).*/d' environment.yml;
-    if test "${BUILD_GPU:-0}" != 0; then
-      # uncomment GPU deps
-      sed -r -e 's/^(\s*)#\s*(- \S+.*#.*GPU.*)$/\1\2/' -e 's/^(\s*)(- \S+.*#.*CPU.*)$/\1#\2/' environment.yml > environment-sirf.yml
-    else
-      # delete GPU deps
-      sed -r '/- (.*tigre|\S+.*#.*GPU).*/d' environment.yml > environment-sirf.yml
-    fi
-    echo "delete CIL, CCP-Regulariser packages from the environment file"
-    sed -r -i -e '/^\s*- (cil|ccpi-regulariser).*/d' environment-sirf.yml
-    cat environment-sirf.yml
-    conda env update --file environment-sirf.yml
-  elif [ -f requirements.txt ]; then
-    cat requirements.txt
-    # installing the requirements.txt with conda requires some cleaning of the requirements.txt
-    # Also the requirements.txt contains some packages that are not found on conda-forge, i.e. brainweb
-    # Therefore, these need to be installed by pip.
-    # This is handled by the install-sirf-exercises-dep.py script
-    python ~/install-sirf-exercises-dep.py requirements.txt
-  else
-    echo "SIRF-Exercises requirements: did not find requirements.txt nor environment.yml. Skipping"
-  fi
+  conda install -y -c conda-forge -c ccpi -c synerbi sirf-exercises
 else
   if [ -f requirements.txt ]; then
     # just install the requirements.txt with pip
